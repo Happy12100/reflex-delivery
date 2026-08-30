@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reflex Delivery System</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Reflex</h1>
+        <p>Delivery Management System</p>
+    </header>
+
+
+    <main>
+
+        <!-- RETAILER -->
+
+        <section class="card">
+
+            <h2>Retailer</h2>
+
+            <p>Create a new delivery.</p>
+
+            <form id="delivery-form">
+
+                <input
+                    type="text"
+                    id="customer_name"
+                    placeholder="Customer name"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="customer_phone"
+                    placeholder="Customer phone"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="address"
+                    placeholder="Delivery address"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="item"
+                    placeholder="Item"
+                    required
+                >
+
+                <button type="submit">
+                    Create Delivery
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- DISPATCHER -->
+
+        <section class="card">
+
+            <h2>Dispatcher</h2>
+
+            <p>Assign an available rider.</p>
+
+            <input
+                type="number"
+                id="assign-delivery-id"
+                placeholder="Delivery ID"
+            >
+
+            <select id="rider-id">
+
+                <option value="3">
+                    David - Rider
+                </option>
+
+            </select>
+
+            <button onclick="assignRider()">
+                Assign Rider
+            </button>
+
+        </section>
+
+
+        <!-- RIDER -->
+
+        <section class="card">
+
+            <h2>Rider</h2>
+
+            <p>Update the delivery status.</p>
+
+            <input
+                type="number"
+                id="status-delivery-id"
+                placeholder="Delivery ID"
+            >
+
+            <div class="buttons">
+
+                <button onclick="updateStatus('PICKED UP')">
+                    Picked Up
+                </button>
+
+                <button onclick="updateStatus('DELIVERED')">
+                    Delivered
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- DELIVERIES -->
+
+        <section class="card">
+
+            <div class="delivery-header">
+
+                <div>
+                    <h2>Deliveries</h2>
+                    <p>Current delivery status</p>
+                </div>
+
+                <button id="refresh-button" onclick="refreshDeliveries()">
+                    Refresh
+                </button>
+
+            </div>
+
+            <div id="deliveries"></div>
+
+        </section>
+
+    </main>
+
+
+    <script src="/static/script.js"></script>
+
+</body>
+
+</html>
